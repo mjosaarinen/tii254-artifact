@@ -1,20 +1,23 @@
 # TII-254 recovery artifact
 
-This repository accompanies the paper:
+This repository accompanies the following paper.
 
 > Markku-Juhani O. Saarinen.  
 > **Two-Anchor Holdout/Hermite: Solving the TII-254 McEliece Key Recovery Challenge**.  
-> IACR Cryptology ePrint Archive, Report 2026/1986, 2026.  
-> <https://eprint.iacr.org/2026/1986>
+> To appear in *Financial Cryptography and Data Security*
+> ([FC 2027](https://fc27.ifca.ai/)), Lecture Notes in Computer Science, Springer.
 
-Local preprint copy: [tii254.pdf](tii254.pdf).
+Read the paper on [IACR ePrint (2026/1986)](https://eprint.iacr.org/2026/1986) or open the [PDF bundled with this artifact](tii254.pdf).
 
 ```bibtex
-@misc{cryptoeprint:2026/1986,
+@inproceedings{SaarinenFC2027,
       author = {Markku-Juhani O. Saarinen},
-      title = {Two-Anchor Holdout/Hermite: Solving the {TII-254} {McEliece} Key Recovery Challenge},
-      howpublished = {Cryptology {ePrint} Archive, Paper 2026/1986},
-      year = {2026},
+      title = {Two-Anchor {Holdout/Hermite}: Solving the {TII-254} {McEliece} Key Recovery Challenge},
+      booktitle = {Financial Cryptography and Data Security ({FC} 2027)},
+      series = {Lecture Notes in Computer Science},
+      publisher = {Springer},
+      year = {2027},
+      note = {To appear. Preprint: {IACR} Cryptology {ePrint} Archive, Report 2026/1986},
       url = {https://eprint.iacr.org/2026/1986}
 }
 ```
@@ -100,7 +103,7 @@ public TII-254 parity check
   -> independent literal E(JQ)=0 replay (Rust)
   -> two complete 121-dimensional anchor kernels K_2 and K_5
   -> certified 80-dimensional pair core
-  -> remove its common 64-dimensional nuisance
+  -> remove the retained 64-dimensional margin
   -> 16-dimensional spread with 87 local eight-spaces
   -> GF(256) graph pencil and eight locator branches
   -> one-pivot projective finisher
@@ -112,8 +115,9 @@ The equivalent key is not claimed to be the challenge author's original
 support and polynomial.  It is a complete decoding key for the same public
 code.
 
-The two Krylov sequences used one GH200 each for about 13.6 hours, totalling
-27.2 GPU-hours.  GPU reconstruction and CPU processing were additional.
+Each Krylov sequence job was allocated one GH200. The elapsed job times were
+13:40:18 for label 2 and 13:36:10 for label 5, totalling 27.3 allocated
+GPU-hours. GPU reconstruction and CPU processing were additional.
 Label-5 reconstruction took 1 h 55 min 23 s of elapsed computing time, using
 one GPU first, then seven in parallel.  Label 2 used eight GPUs in parallel,
 but its complete reconstruction time was not recorded.  These times exclude
@@ -122,7 +126,7 @@ These resources are not a requirement of the compact reproduction.
 
 ## Directory map
 
-- [`tii254.pdf`](tii254.pdf): preprint copy shipped with the artifact.
+- [`tii254.pdf`](tii254.pdf): bundled copy of the paper.
 - `data/public_key.txt`: the challenge parity check and field modulus.
 - `data/pair_core.json`: compact input to locator recovery.
 - `data/finisher.json`: public circuit and semantic-screen inputs.
